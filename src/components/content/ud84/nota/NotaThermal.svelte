@@ -50,7 +50,7 @@
         </div>
     {/if}
 
-    <div class="flex justify-between gap-2 font-bold">
+    <div class="flex justify-between gap-2 text-[11pt] font-normal">
         <span>TOTAL</span>
         <span>{numberFormatter.format(receipt.ringkasan.TOTAL_TAGIHAN)}</span>
     </div>
@@ -83,7 +83,7 @@
     <div class="rule"></div>
 
     <div class="flex flex-col items-center">
-        <img src="/images/qris.png" alt="QR DANA" class="qris" />
+        <img src="/images/qris.svg" alt="QR DANA" class="qris" />
         <span class="text-[6pt]">Scan untuk bayar DANA</span>
     </div>
 
