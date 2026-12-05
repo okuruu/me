@@ -82,13 +82,6 @@
 
     <div class="rule"></div>
 
-    <div class="flex flex-col items-center">
-        <img src="/images/qris.svg" alt="QR DANA" class="qris" />
-        <span class="text-[6pt]">Scan untuk bayar DANA</span>
-    </div>
-
-    <div class="rule"></div>
-
     <div class="text-center">
         <div>Malang, {receipt.tanggal}</div>
         <div>Penerima,</div>
@@ -109,14 +102,11 @@
         font-size: 8pt;
         line-height: 1.3;
         font-variant-numeric: tabular-nums;
+        color: #000;
     }
     .rule {
         border-top: 1px dashed #000;
         margin: 4px 0;
-    }
-    .qris {
-        width: 35mm;
-        height: 35mm;
     }
     /* A voided sale must never reprint as an ordinary receipt. */
     .void-banner {
@@ -129,8 +119,8 @@
     }
     @media print {
         .nota-thermal {
-            /* Thermal heads are 1-bit; without this the dashed rules and the
-               QRIS can be dropped as background decoration. */
+            /* Thermal heads are 1-bit; without this the dashed rules can be
+               dropped as background decoration. */
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }

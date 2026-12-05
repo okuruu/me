@@ -2,9 +2,9 @@
     import { numberFormatter } from "../../../../library/utils/useFormat";
     import type { Receipt } from "./types";
 
-    // Dot matrix: the printer driver dithers grey and colour into faint broken
-    // dots, so this mode draws every rule, border and glyph in solid black and
-    // lays the nota out across an A4 sheet.
+    // Printer drivers dither grey and colour into faint broken dots, so all
+    // text is solid black on every paper. Dot matrix mode also blackens the
+    // rules and borders and lays the nota out across an A4 sheet.
     let { receipt, dotMatrix = false }: { receipt: Receipt; dotMatrix?: boolean } = $props();
     const ruleClass = $derived(dotMatrix ? "rule" : "divider my-2");
     const lineClass = $derived(dotMatrix ? "border-black" : "border-base-300");
@@ -95,7 +95,7 @@
             </div>
         {/if}
         {#if receipt.ringkasan.SISA > 0}
-            <div class="flex justify-between gap-3 border-t {lineClass} pt-1 font-bold" class:text-error={!dotMatrix}>
+            <div class="flex justify-between gap-3 border-t {lineClass} pt-1 font-bold">
                 <span>Sisa Tagihan</span>
                 <span>{numberFormatter.format(receipt.ringkasan.SISA)}</span>
             </div>
@@ -106,11 +106,6 @@
                 <span>{numberFormatter.format(receipt.ringkasan.KEMBALIAN)}</span>
             </div>
         {/if}
-    </div>
-
-    <div class="mt-3 flex flex-col items-center">
-        <img src="/images/qris.svg" alt="QR DANA" class="qris" />
-        <span class="mt-1 caption">Scan untuk bayar DANA</span>
     </div>
 
     <div class="mt-4 text-right">
@@ -125,13 +120,12 @@
         font-size: 9pt;
         line-height: 1.35;
         font-variant-numeric: tabular-nums;
+        color: #000;
     }
-    .qris {
-        width: 28mm;
-        height: 28mm;
-    }
-    .caption {
-        font-size: 7pt;
+    /* daisyUI paints table headers at 60% opacity. */
+    .nota-dl :global(th),
+    .nota-dl :global(td) {
+        color: #000;
     }
     .total {
         font-size: 12pt;
@@ -148,18 +142,8 @@
         font-weight: 800;
         letter-spacing: 0.5mm;
     }
-    /* Dot matrix: solid black only, and bigger QR modules so ribbon bleed
-       does not run them together. */
     .dot-matrix {
         font-size: 11pt;
-        color: #000;
-    }
-    .dot-matrix .qris {
-        width: 40mm;
-        height: 40mm;
-    }
-    .dot-matrix .caption {
-        font-size: 9pt;
     }
     .dot-matrix .total {
         font-size: 15pt;
@@ -170,7 +154,6 @@
     }
     .dot-matrix :global(th),
     .dot-matrix :global(td) {
-        color: #000;
         border-color: transparent;
     }
     .dot-matrix :global(tbody tr) {
@@ -182,8 +165,8 @@
     @media print {
         .nota-dl {
             width: 98mm;
-            /* Without this the browser drops the QRIS and rule fills as
-               background decoration when printing. */
+            /* Without this the browser drops the rule fills as background
+               decoration when printing. */
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
